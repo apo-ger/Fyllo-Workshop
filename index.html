@@ -93,9 +93,7 @@
     }
 
     nav.scrolled {
-      background: rgba(42, 58, 42, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(42, 58, 42, 0.95);
       box-shadow: 0 1px 0 rgba(245, 240, 232, 0.06);
     }
 
@@ -683,15 +681,11 @@
       font-size: 1rem;
     }
 
-    /* ========== CONTACT SECTION ========== */
-    .contact {
-      background: var(--olive-deep);
-      text-align: center;
-    }
-
-    .contact-inner {
-      max-width: 600px;
-      margin: 0 auto;
+    /* ========== CONTACT BLOCK (inside order section) ========== */
+    .contact-block {
+      margin-top: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(245, 240, 232, 0.06);
     }
 
     .contact-channels {
@@ -897,7 +891,6 @@
       <li><a href="#story" onclick="closeNav()">Our Story</a></li>
       <li><a href="#pies" onclick="closeNav()">The Pies</a></li>
       <li><a href="#order" onclick="closeNav()">Order</a></li>
-      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
       <span></span>
@@ -1086,20 +1079,9 @@
         <p>Currently taking orders in the Reykjav&iacute;k area.</p>
         <p class="serving-note">Whole pies serve 6&ndash;8 people. Perfect for gatherings, parties, or just because.</p>
       </div>
-    </div>
-  </section>
 
-  <div class="section-divider"></div>
-
-  <!-- CONTACT -->
-  <section class="contact section-padding" id="contact">
-    <div class="container">
-      <div class="contact-inner">
-        <div class="section-label reveal" style="justify-content:center">
-          <span style="display:none"></span>Get in Touch
-        </div>
-        <h2 class="section-title reveal reveal-delay-1">Let&rsquo;s Make You a Pie</h2>
-
+      <!-- Contact channels integrated -->
+      <div class="contact-block reveal">
         <div class="contact-channels">
           <a href="https://instagram.com/fylloworkshop" target="_blank" rel="noopener" class="contact-channel reveal reveal-delay-1">
             <div class="contact-channel-icon">
