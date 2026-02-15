@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fyllo Workshop — Handmade Greek Pies in Reykjavík</title>
+  <meta name="description" content="Fyllo Workshop — Authentic handmade Greek pies (pites) crafted from scratch in Reykjavík, Iceland. Spanakopita, Tiropita, Kreatopita and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --olive-deep: #2a3a2a;
+      --olive: #3d4f3d;
+      --olive-mid: #4a5e4a;
+      --olive-light: #5a6f5a;
+      --olive-muted: #6b7f6b;
+      --cream: #f5f0e8;
+      --cream-dark: #e8e0d0;
+      --cream-mid: #ede5d8;
+      --gold: #c8a44e;
+      --gold-light: #d4b866;
+      --gold-dim: #a8884a;
+      --terracotta: #b86f4a;
+      --terracotta-light: #cc8860;
+      --charcoal: #2c2c2c;
+      --text-on-dark: #f0ebe3;
+      --text-muted: #b8b0a0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--olive-deep);
+      color: var(--text-on-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== LAYERED DOUGH TEXTURE (CSS-only) ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 80px,
+          rgba(245, 240, 232, 0.012) 80px,
+          rgba(245, 240, 232, 0.012) 81px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 120px,
+          rgba(245, 240, 232, 0.008) 120px,
+          rgba(245, 240, 232, 0.008) 121px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    section, header, footer { position: relative; z-index: 1; }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3, h4 {
+      font-family: 'DM Serif Display', 'Georgia', serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(42, 58, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(245, 240, 232, 0.06);
+    }
+
+    .nav-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--cream);
+      margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+      border-radius: 1px;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated layered gradient background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200, 164, 78, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 30% 70%, rgba(93, 111, 93, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(184, 111, 74, 0.06) 0%, transparent 60%);
+      animation: heroGlow 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroGlow {
+      0% { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* Decorative phyllo layers — purely CSS geometric art */
+    .hero-layers {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0.06;
+    }
+
+    .hero-layers::before,
+    .hero-layers::after {
+      content: '';
+      position: absolute;
+      border: 1px solid var(--cream);
+      border-radius: 50%;
+    }
+
+    .hero-layers::before {
+      width: 600px;
+      height: 600px;
+      top: -100px;
+      right: -200px;
+      animation: layerDrift 25s ease-in-out infinite alternate;
+    }
+
+    .hero-layers::after {
+      width: 400px;
+      height: 400px;
+      bottom: -50px;
+      left: -100px;
+      animation: layerDrift 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes layerDrift {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(15deg) scale(1.1); }
+    }
+
+    .hero-ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0.4;
+    }
+
+    .hero-ornament span {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-ornament svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-bottom: 3rem;
+      font-style: italic;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2.2rem;
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-dim);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: -1;
+    }
+
+    .hero-cta:hover::before { transform: scaleX(1); }
+    .hero-cta:hover { color: var(--olive-deep); border-color: var(--gold-dim); }
+
+    .hero-cta svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      transition: transform 0.3s;
+    }
+
+    .hero-cta:hover svg { transform: translateY(3px); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.25;
+      animation: scrollHint 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-hint div {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--cream), transparent);
+    }
+
+    @keyframes scrollHint {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ========== SECTION COMMON ========== */
+    .section-padding {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold-dim);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200, 164, 78, 0.15), transparent);
+    }
+
+    /* ========== ABOUT SECTION ========== */
+    .about {
+      background: var(--olive);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .about-text .highlight {
+      color: var(--cream);
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+
+    /* Decorative phyllo art — layered circles */
+    .about-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 320px;
+    }
+
+    .phyllo-art {
+      position: relative;
+      width: 240px;
+      height: 240px;
+    }
+
+    .phyllo-art span {
+      position: absolute;
+      border: 1px solid rgba(200, 164, 78, 0.15);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .phyllo-art span:nth-child(1) { width: 240px; height: 240px; }
+    .phyllo-art span:nth-child(2) { width: 200px; height: 200px; border-color: rgba(200, 164, 78, 0.12); }
+    .phyllo-art span:nth-child(3) { width: 160px; height: 160px; border-color: rgba(200, 164, 78, 0.09); }
+    .phyllo-art span:nth-child(4) { width: 120px; height: 120px; border-color: rgba(200, 164, 78, 0.06); }
+    .phyllo-art span:nth-child(5) {
+      width: 60px;
+      height: 60px;
+      border: none;
+      background: radial-gradient(circle, rgba(200, 164, 78, 0.1) 0%, transparent 70%);
+    }
+
+    .phyllo-art:hover span:nth-child(1) { transform: translate(-50%, -50%) rotate(8deg) scale(1.04); }
+    .phyllo-art:hover span:nth-child(2) { transform: translate(-50%, -50%) rotate(-5deg) scale(1.03); }
+    .phyllo-art:hover span:nth-child(3) { transform: translate(-50%, -50%) rotate(10deg) scale(1.02); }
+
+    /* Greek key pattern accent */
+    .greek-key {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+      opacity: 0.15;
+    }
+
+    .greek-key i {
+      display: block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--gold);
+      border-bottom: none;
+      border-left: none;
+    }
+
+    .greek-key i:nth-child(even) {
+      border: 1px solid var(--gold);
+      border-top: none;
+      border-right: none;
+      margin-top: 6px;
+    }
+
+    /* ========== PIES SECTION ========== */
+    .pies {
+      background: var(--olive-deep);
+    }
+
+    .pies-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .pies-header .section-label { justify-content: center; }
+    .pies-header .section-label::before { display: none; }
+
+    .pies-header p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .pies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pie-card {
+      background: rgba(245, 240, 232, 0.03);
+      border: 1px solid rgba(245, 240, 232, 0.06);
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pie-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .pie-card:hover {
+      background: rgba(245, 240, 232, 0.05);
+      border-color: rgba(245, 240, 232, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .pie-card:hover::before { transform: scaleX(1); }
+
+    /* Unique accent color per pie */
+    .pie-card[data-pie="spinach"]::before { background: linear-gradient(to right, #6b8f5e, #8aab7a); }
+    .pie-card[data-pie="spinach-cheese"]::before { background: linear-gradient(to right, #6b8f5e, #c8a44e); }
+    .pie-card[data-pie="cheese"]::before { background: linear-gradient(to right, #c8a44e, #d4b866); }
+    .pie-card[data-pie="meat"]::before { background: linear-gradient(to right, #8b6748, #a07858); }
+    .pie-card[data-pie="mushroom"]::before { background: linear-gradient(to right, #7a6b5a, #9a8b7a); }
+
+    .pie-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .pie-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .pie-card[data-pie="spinach"] .pie-icon { background: rgba(107, 143, 94, 0.15); color: #8aab7a; }
+    .pie-card[data-pie="spinach-cheese"] .pie-icon { background: rgba(107, 143, 94, 0.12); color: #8aab7a; }
+    .pie-card[data-pie="cheese"] .pie-icon { background: rgba(200, 164, 78, 0.15); color: var(--gold-light); }
+    .pie-card[data-pie="meat"] .pie-icon { background: rgba(139, 103, 72, 0.15); color: #b08868; }
+    .pie-card[data-pie="mushroom"] .pie-icon { background: rgba(122, 107, 90, 0.15); color: #a89880; }
+
+    .pie-price {
+      font-family: 'DM Serif Display', serif;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .pie-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      text-align: right;
+    }
+
+    .pie-name-greek {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--cream);
+      margin-bottom: 0.15rem;
+    }
+
+    .pie-name-english {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 0.8rem;
+    }
+
+    .pie-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .pie-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(245, 240, 232, 0.08);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .how-it-works {
+      background: var(--olive);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      position: relative;
+    }
+
+    .step-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.5rem;
+      color: rgba(200, 164, 78, 0.1);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(200, 164, 78, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .step-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .step h3 {
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Connector lines between steps */
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 5rem;
+      right: -1rem;
+      width: 2rem;
+      height: 1px;
+      background: rgba(200, 164, 78, 0.15);
+    }
+
+    .how-it-works-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(245, 240, 232, 0.05);
+    }
+
+    .how-it-works-note p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .how-it-works-note .serving-note {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      color: var(--cream-dark);
+      font-size: 1rem;
+    }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact {
+      background: var(--olive-deep);
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-channels {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-channel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.3s;
+      min-width: 120px;
+    }
+
+    .contact-channel:hover { color: var(--gold-light); }
+
+    .contact-channel-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(200, 164, 78, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .contact-channel:hover .contact-channel-icon {
+      border-color: rgba(200, 164, 78, 0.3);
+      background: rgba(200, 164, 78, 0.05);
+    }
+
+    .contact-channel-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-channel-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .contact-channel-value {
+      font-size: 0.85rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--olive-deep);
+      border-top: 1px solid rgba(245, 240, 232, 0.04);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-sub span { color: var(--gold-dim); }
+
+    /* ========== SCROLL REVEAL ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1.2rem; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(42, 58, 42, 0.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        z-index: 99;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+      }
+
+      .nav-toggle { display: block; z-index: 101; }
+
+      .nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-toggle.open span:nth-child(2) { opacity: 0; }
+      .nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+      .section-padding { padding: 4rem 1.5rem; }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-visual { height: 200px; }
+      .phyllo-art { width: 180px; height: 180px; }
+      .phyllo-art span:nth-child(1) { width: 180px; height: 180px; }
+      .phyllo-art span:nth-child(2) { width: 150px; height: 150px; }
+      .phyllo-art span:nth-child(3) { width: 120px; height: 120px; }
+      .phyllo-art span:nth-child(4) { width: 90px; height: 90px; }
+      .phyllo-art span:nth-child(5) { width: 45px; height: 45px; }
+
+      .pies-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .step:not(:last-child)::after { display: none; }
+
+      .step {
+        padding: 1.5rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        gap: 0 1.2rem;
+        text-align: left;
+      }
+
+      .step-number { display: none; }
+
+      .step-icon {
+        grid-row: 1 / 3;
+        margin: 0;
+        width: 48px;
+        height: 48px;
+        align-self: center;
+      }
+
+      .step h3 { margin-bottom: 0.3rem; }
+
+      .contact-channels {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 2.4rem; }
+      .hero-tagline { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">Fyllo Workshop</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story" onclick="closeNav()">Our Story</a></li>
+      <li><a href="#pies" onclick="closeNav()">The Pies</a></li>
+      <li><a href="#order" onclick="closeNav()">Order</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-layers"></div>
+    <div class="hero-ornament">
+      <span></span>
+      <svg viewBox="0 0 16 16"><path d="M8 1 L10 6 L15 8 L10 10 L8 15 L6 10 L1 8 L6 6 Z"/></svg>
+      <span></span>
+    </div>
+    <h1>Fyllo Workshop</h1>
+    <p class="hero-tagline">Handmade Greek Pies in Reykjav&iacute;k</p>
+    <a href="#pies" class="hero-cta">
+      See Our Pies
+      <svg viewBox="0 0 14 14"><path d="M7 1 L7 13 M1 7 L7 13 L13 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- OUR STORY -->
+  <section class="about section-padding" id="story">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text">
+          <div class="section-label reveal">Our Story</div>
+          <h2 class="section-title reveal reveal-delay-1">Layers of Heritage,<br>Made with Care</h2>
+          <p class="reveal reveal-delay-2">
+            Fyllo Workshop was born from a love of tradition. We bring authentic Greek pie-making to Reykjav&iacute;k &mdash; every sheet of dough stretched by hand, every filling made from scratch with honest, quality ingredients.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Our recipes travel from Greek family kitchens to the land of fire and ice. No shortcuts, no factory lines &mdash; just real pies made the way they&rsquo;ve been made for generations.
+          </p>
+          <p class="highlight reveal reveal-delay-4">
+            &ldquo;A taste of the Mediterranean, made in the land of fire and ice.&rdquo;
+          </p>
+        </div>
+        <div class="about-visual reveal">
+          <div class="phyllo-art">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="greek-key">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- THE PIES -->
+  <section class="pies section-padding" id="pies">
+    <div class="container">
+      <div class="pies-header">
+        <div class="section-label reveal">The Pies</div>
+        <h2 class="section-title reveal reveal-delay-1">Our Handmade Pites</h2>
+        <p class="reveal reveal-delay-2">Each pie is crafted to order with hand-stretched phyllo dough and the freshest ingredients.</p>
+      </div>
+
+      <div class="pies-grid">
+
+        <div class="pie-card reveal" data-pie="spinach">
+          <div class="pie-card-top">
+            <div class="pie-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3C7 3 3 7 3 12s4 9 9 9c2-3 3-6 3-9S14 6 12 3z"/><path d="M12 3c3 2 5 6 5 9s-2 7-5 9"/></svg>
+            </div>
+            <div class="pie-price">3.900 kr<span>whole pie</span></div>
+          </div>
+          <div class="pie-name-greek">Spanakopita</div>
+          <div class="pie-name-english">Spinach Pie</div>
+          <p class="pie-desc">Classic Greek spinach pie with fresh herbs and olive oil. Layers of handmade dough filled with seasoned spinach, onions, and dill.</p>
+          <span class="pie-tag">Vegan</span>
+        </div>
+
+        <div class="pie-card reveal reveal-delay-1" data-pie="spinach-cheese">
+          <div class="pie-card-top">
+            <div class="pie-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3C7 3 3 7 3 12s4 9 9 9c2-3 3-6 3-9S14 6 12 3z"/><path d="M12 3c3 2 5 6 5 9s-2 7-5 9"/><circle cx="15" cy="12" r="2"/></svg>
+            </div>
+            <div class="pie-price">4.200 kr<span>whole pie</span></div>
+          </div>
+          <div class="pie-name-greek">Spanakotiropita</div>
+          <div class="pie-name-english">Spinach & Cheese Pie</div>
+          <p class="pie-desc">The best of both worlds — spinach and a blend of feta and soft cheese. Rich, creamy, and packed with flavor.</p>
+          <span class="pie-tag">Vegetarian</span>
+        </div>
+
+        <div class="pie-card reveal reveal-delay-2" data-pie="cheese">
+          <div class="pie-card-top">
+            <div class="pie-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 16l4-12h8l4 12H4z"/><path d="M8 16v4h8v-4"/><circle cx="10" cy="12" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/></svg>
+            </div>
+            <div class="pie-price">4.200 kr<span>whole pie</span></div>
+          </div>
+          <div class="pie-name-greek">Tiropita</div>
+          <div class="pie-name-english">Cheese Pie</div>
+          <p class="pie-desc">A celebration of cheese — feta, ricotta, and a touch of golden cheese. Light, flaky, and irresistible.</p>
+          <span class="pie-tag">Vegetarian</span>
+        </div>
+
+        <div class="pie-card reveal reveal-delay-3" data-pie="meat">
+          <div class="pie-card-top">
+            <div class="pie-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 12a6 6 0 1 1 12 0c0 4-3 8-6 9-3-1-6-5-6-9z"/><path d="M12 3v3M9 6l1 2M15 6l-1 2"/></svg>
+            </div>
+            <div class="pie-price">4.900 kr<span>whole pie</span></div>
+          </div>
+          <div class="pie-name-greek">Kreatopita</div>
+          <div class="pie-name-english">Meat Pie</div>
+          <p class="pie-desc">Hearty pie with seasoned Icelandic lamb and aromatic herbs. A Mediterranean take on Iceland&rsquo;s finest ingredient.</p>
+          <span class="pie-tag">Contains lamb</span>
+        </div>
+
+        <div class="pie-card reveal reveal-delay-4" data-pie="mushroom">
+          <div class="pie-card-top">
+            <div class="pie-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4c-5 0-8 3-8 6 0 2 1 3 3 3h10c2 0 3-1 3-3 0-3-3-6-8-6z"/><path d="M10 13v6M14 13v6M8 19h8"/></svg>
+            </div>
+            <div class="pie-price">4.500 kr<span>whole pie</span></div>
+          </div>
+          <div class="pie-name-greek">Manitaropita</div>
+          <div class="pie-name-english">Mushroom Pie</div>
+          <p class="pie-desc">Earthy mushrooms with feta, garlic, and fresh herbs. A vegetarian favorite with deep, savory flavor.</p>
+          <span class="pie-tag">Vegetarian</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works section-padding" id="order">
+    <div class="container">
+      <div class="pies-header">
+        <div class="section-label reveal">How to Order</div>
+        <h2 class="section-title reveal reveal-delay-1">Three Simple Steps</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Choose</h3>
+          <p>Browse our pies and pick your favorites from the menu above.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-1">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Order</h3>
+          <p>Reach out via Instagram, email, or phone &mdash; we&rsquo;ll take care of the rest.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-2">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Enjoy</h3>
+          <p>Receive your fresh, handmade pies and share the joy with friends and family.</p>
+        </div>
+      </div>
+
+      <div class="how-it-works-note reveal">
+        <p>Currently taking orders in the Reykjav&iacute;k area.</p>
+        <p class="serving-note">Whole pies serve 6&ndash;8 people. Perfect for gatherings, parties, or just because.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CONTACT -->
+  <section class="contact section-padding" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="section-label reveal" style="justify-content:center">
+          <span style="display:none"></span>Get in Touch
+        </div>
+        <h2 class="section-title reveal reveal-delay-1">Let&rsquo;s Make You a Pie</h2>
+
+        <div class="contact-channels">
+          <a href="https://instagram.com/fylloworkshop" target="_blank" rel="noopener" class="contact-channel reveal reveal-delay-1">
+            <div class="contact-channel-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="contact-channel-label">Instagram</div>
+            <div class="contact-channel-value">@fylloworkshop</div>
+          </a>
+
+          <a href="mailto:hello@fylloworkshop.is" class="contact-channel reveal reveal-delay-2">
+            <div class="contact-channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-channel-label">Email</div>
+            <div class="contact-channel-value">hello@fylloworkshop.is</div>
+          </a>
+
+          <a href="tel:+3541234567" class="contact-channel reveal reveal-delay-3">
+            <div class="contact-channel-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-channel-label">Phone</div>
+            <div class="contact-channel-value">+354 123 4567</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Fyllo Workshop</div>
+    <p class="footer-sub">Reykjav&iacute;k, Iceland <span>&middot;</span> Handmade with love</p>
+  </footer>
+
+  <script>
+    // ===== NAVIGATION =====
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navbar = document.getElementById('navbar');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    function closeNav() {
+      navToggle.classList.remove('open');
+      navLinks.classList.remove('open');
+    }
+
+    // Navbar scroll effect
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ===== SCROLL REVEAL =====
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
